@@ -1,0 +1,203 @@
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+//Database example
+const posts = [];
+const users = [];
+const comments = [];ca
+
+
+//1. CREATE a new post
+app.post("/posts", (req, res) => {
+  const post = {
+    id: posts.length + 1,
+    title: req.body["title"],
+    content: req.body["content"]
+  };
+
+  if (!post.title || !post.content) {
+    return res.status(400).json({
+      message: "Title and content are required"
+    });
+  }
+
+  console.log(`Adding this new post ${JSON.stringify(post)}`);
+
+  posts.push(post);
+
+  console.log(`Posts: ${JSON.stringify(posts)}`);
+
+  res.status(201).json(post);
+});
+
+//2. GET all posts
+app.get("/posts", (req, res) => {
+  res.status(200).json(posts);
+});
+
+//3. GET a single post by ID
+//GET /posts/:id
+app.get("/posts/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+
+  const post = posts.find(p => p.id === id);
+
+  if (!post) {
+    return res.status(404).json({
+      message: "Post not found"
+    });
+  }
+
+  res.status(200).json(post);
+});
+
+//4. UPDATE a post
+//PUT /posts/:id
+app.put("/posts/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+
+  const post = posts.find(p => p.id === id);
+
+  if (!post) {
+    return res.status(404).json({
+      message: "Post not found"
+    });
+  }
+
+  const { title, content } = req.body;
+
+  if (!title || !content) {
+    return res.status(400).json({
+      message: "Title and content are required"
+    });
+  }
+
+  post.title = title;
+  post.content = content;
+
+  res.status(200).json({
+    message: "Post updated successfully",
+    post: post
+  });
+});
+
+//5. DELETE a post
+//DELETE /posts/:id
+app.delete("/posts/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+
+  const index = posts.findIndex(p => p.id === id);
+
+  if (index === -1) {
+    return res.status(404).json({
+      message: "Post not found"
+    });
+  }
+
+  const deletedPost = posts.splice(index, 1);
+
+  res.status(200).json({
+    message: "Post deleted successfully",
+    post: deletedPost[0]
+  });
+});
+
+
+//6. CREATE a new user
+app.post("/users", (req, res) => {
+  const user = {
+    id: users.length + 1,
+    username: req.body["username"],
+    email: req.body["email"]
+  };
+
+  if (!user.username || !user.email) {
+    return res.status(400).json({
+      message: "Username and email are required"
+    });
+  }
+
+  users.push(user);
+
+  res.status(201).json(user);
+});
+
+//7. GET all users
+app.get("/users", (req, res) => {
+  res.status(200).json(users);
+});
+
+//8. GET a single user
+//GET /users/:id
+app.get("/users/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+
+  const user = users.find(u => u.id === id);
+
+  if (!user) {
+    return res.status(404).json({
+      message: "User not found"
+    });
+  }
+
+  res.status(200).json(user);
+});
+
+
+//9. CREATE a comment for a post
+//POST /posts/:id/comments
+app.post("/posts/:id/comments", (req, res) => {
+  const postId = parseInt(req.params.id);
+
+  const post = posts.find(p => p.id === postId);
+
+  if (!post) {
+    return res.status(404).json({
+      message: "Post not found"
+    });
+  }
+
+  const comment = {
+    id: comments.length + 1,
+    postId: postId,
+    content: req.body["content"]
+  };
+
+  if (!comment.content) {
+    return res.status(400).json({
+      message: "Comment content is required"
+    });
+  }
+
+  comments.push(comment);
+
+  res.status(201).json(comment);
+});
+
+//10. GET all comments for a post
+//GET /posts/:id/comments
+app.get("/posts/:id/comments", (req, res) => {
+  const postId = parseInt(req.params.id);
+
+  const post = posts.find(p => p.id === postId);
+
+  if (!post) {
+    return res.status(404).json({
+      message: "Post not found"
+    });
+  }
+
+  const postComments = comments.filter(
+    c => c.postId === postId
+  );
+
+  res.status(200).json(postComments);
+});
+
+
+// START SERVER
+app.listen(3001, () => {
+  console.log("Server running on http://localhost:3001");
+});
