@@ -1,0 +1,449 @@
+REST API DOCUMENTATION
+Posts, Users & Comments Management API
+
+Technology: Node.js, Express.js
+API Type: REST API
+Data Format: JSON
+Base URL: http://localhost:3001
+Version: 1.0
+
+1. API OVERVIEW
+
+This REST API provides functionality to manage posts, users, and comments. It allows clients to create, retrieve, update, and delete posts, manage users, and add or retrieve comments associated with posts.
+
+The API uses HTTP methods to perform CRUD operations and JSON for sending and receiving data.
+
+1.1 Base URL
+
+http://localhost:3001
+
+1.2 Content Type
+
+All request bodies must use:
+
+Content-Type: application/json
+
+1.3 API Endpoints Summary
+No.	HTTP Method	Endpoint	Description
+1	POST	/posts	Create a new post
+2	GET	/posts	Get all posts
+3	GET	/posts/:id	Get a single post
+4	PUT	/posts/:id	Update a post
+5	DELETE	/posts/:id	Delete a post
+6	POST	/users	Create a new user
+7	GET	/users	Get all users
+8	GET	/users/:id	Get a single user
+9	POST	/posts/:id/comments	Create a comment
+10	GET	/posts/:id/comments	Get all comments for a post
+2. POSTS API
+2.1 Create a New Post
+
+Endpoint: /posts
+HTTP Method: POST
+Description: Creates a new post with a title and content.
+
+Request Body:
+
+json
+{
+  "title": "Introduction to Node.js",
+  "content": "Node.js is a JavaScript runtime."
+}
+
+
+Success Response: 201 Created
+
+json
+{
+  "id": 1,
+  "title": "Introduction to Node.js",
+  "content": "Node.js is a JavaScript runtime."
+}
+
+
+Error Response: 400 Bad Request
+
+json
+{
+  "message": "Title and content are required"
+}
+
+
+Required Fields:
+
+title: String
+content: String
+2.2 Get All Posts
+
+Endpoint: /posts
+HTTP Method: GET
+Description: Retrieves all posts available in the system.
+
+Request Body: None.
+
+Success Response: 200 OK
+
+json
+[
+  {
+    "id": 1,
+    "title": "Introduction to Node.js",
+    "content": "Node.js is a JavaScript runtime."
+  },
+  {
+    "id": 2,
+    "title": "Learning Express",
+    "content": "Express is a Node.js framework."
+  }
+]
+
+2.3 Get a Single Post by ID
+
+Endpoint: /posts/:id
+HTTP Method: GET
+Description: Retrieves a specific post using its unique ID.
+
+Example Request:
+
+GET /posts/1
+
+Success Response: 200 OK
+
+json
+{
+  "id": 1,
+  "title": "Introduction to Node.js",
+  "content": "Node.js is a JavaScript runtime."
+}
+
+
+Error Response: 404 Not Found
+
+json
+{
+  "message": "Post not found"
+}
+
+2.4 Update a Post
+
+Endpoint: /posts/:id
+HTTP Method: PUT
+Description: Updates the title and content of an existing post.
+
+Example Request:
+
+PUT /posts/1
+
+Request Body:
+
+json
+{
+  "title": "Updated Node.js Tutorial",
+  "content": "Updated content about Node.js."
+}
+
+
+Success Response: 200 OK
+
+json
+{
+  "message": "Post updated successfully",
+  "post": {
+    "id": 1,
+    "title": "Updated Node.js Tutorial",
+    "content": "Updated content about Node.js."
+  }
+}
+
+
+Possible Error Responses:
+
+400 Bad Request:
+
+json
+{
+  "message": "Title and content are required"
+}
+
+
+404 Not Found:
+
+json
+{
+  "message": "Post not found"
+}
+
+2.5 Delete a Post
+
+Endpoint: /posts/:id
+HTTP Method: DELETE
+Description: Deletes an existing post using its ID.
+
+Example Request:
+
+DELETE /posts/1
+
+Success Response: 200 OK
+
+json
+{
+  "message": "Post deleted successfully",
+  "post": {
+    "id": 1,
+    "title": "Updated Node.js Tutorial",
+    "content": "Updated content about Node.js."
+  }
+}
+
+
+Error Response: 404 Not Found
+
+json
+{
+  "message": "Post not found"
+}
+
+3. USERS API
+3.1 Create a New User
+
+Endpoint: /users
+HTTP Method: POST
+Description: Creates a new user with a username and email address.
+
+Request Body:
+
+json
+{
+  "username": "john_doe",
+  "email": "john@example.com"
+}
+
+
+Success Response: 201 Created
+
+json
+{
+  "id": 1,
+  "username": "john_doe",
+  "email": "john@example.com"
+}
+
+
+Error Response: 400 Bad Request
+
+json
+{
+  "message": "Username and email are required"
+}
+
+
+Required Fields:
+
+username: String
+email: String
+3.2 Get All Users
+
+Endpoint: /users
+HTTP Method: GET
+Description: Retrieves all users registered in the system.
+
+Request Body: None.
+
+Success Response: 200 OK
+
+json
+[
+  {
+    "id": 1,
+    "username": "john_doe",
+    "email": "john@example.com"
+  },
+  {
+    "id": 2,
+    "username": "sarah",
+    "email": "sarah@example.com"
+  }
+]
+
+3.3 Get a Single User by ID
+
+Endpoint: /users/:id
+HTTP Method: GET
+Description: Retrieves a specific user using their unique ID.
+
+Example Request:
+
+GET /users/1
+
+Success Response: 200 OK
+
+json
+{
+  "id": 1,
+  "username": "john_doe",
+  "email": "john@example.com"
+}
+
+
+Error Response: 404 Not Found
+
+json
+{
+  "message": "User not found"
+}
+
+4. COMMENTS API
+4.1 Create a Comment for a Post
+
+Endpoint: /posts/:id/comments
+HTTP Method: POST
+Description: Creates a new comment associated with a specific post. The post must exist before a comment can be added.
+
+Example Request:
+
+POST /posts/1/comments
+
+Request Body:
+
+json
+{
+  "content": "Great post! Very helpful."
+}
+
+
+Success Response: 201 Created
+
+json
+{
+  "id": 1,
+  "postId": 1,
+  "content": "Great post! Very helpful."
+}
+
+
+Possible Error Responses:
+
+400 Bad Request:
+
+json
+{
+  "message": "Comment content is required"
+}
+
+
+404 Not Found:
+
+json
+{
+  "message": "Post not found"
+}
+
+
+Required Fields:
+
+content: String
+4.2 Get All Comments for a Post
+
+Endpoint: /posts/:id/comments
+HTTP Method: GET
+Description: Retrieves all comments associated with a specific post.
+
+Example Request:
+
+GET /posts/1/comments
+
+Success Response: 200 OK
+
+json
+[
+  {
+    "id": 1,
+    "postId": 1,
+    "content": "Great post! Very helpful."
+  },
+  {
+    "id": 2,
+    "postId": 1,
+    "content": "Thanks for sharing!"
+  }
+]
+
+
+Error Response: 404 Not Found
+
+json
+{
+  "message": "Post not found"
+}
+
+5. HTTP STATUS CODES
+
+The API uses the following HTTP status codes to indicate the result of each request.
+
+Status Code	Name	Description
+200	OK	Request completed successfully.
+201	Created	Resource created successfully.
+400	Bad Request	Required information is missing or invalid.
+404	Not Found	The requested resource does not exist.
+6. API TESTING
+
+The API can be tested using Postman or any other REST API testing tool.
+
+Testing Steps:
+
+Start the Express server.
+Open Postman.
+Create a new HTTP request.
+Select the appropriate HTTP method (GET, POST, PUT, or DELETE).
+Enter the endpoint URL.
+For POST and PUT requests, select Body → raw → JSON.
+Enter the required JSON request body.
+Click Send.
+Verify the response body and HTTP status code.
+
+Example:
+
+To create a post:
+
+Method: POST
+URL: http://localhost:3001/posts
+Body:
+json
+{
+  "title": "My First Post",
+  "content": "This is my first API post."
+}
+
+
+Expected status: 201 Created
+
+7. IMPLEMENTATION NOTES AND LIMITATIONS
+
+The current implementation uses JavaScript arrays as an in-memory data store:
+
+posts[]
+users[]
+comments[]
+
+The following limitations apply:
+
+Data is not permanently stored and will be lost when the server restarts.
+IDs are generated automatically based on the array length.
+Users are not currently associated with posts.
+Comments are associated with posts through the postId field.
+The API does not currently implement authentication or authorization.
+There are no endpoints for updating or deleting users.
+There are no endpoints for updating or deleting comments.
+Input validation is limited to checking whether required fields are provided.
+
+For a production application, a persistent database such as MongoDB or MySQL should be integrated.
+
+8. CONCLUSION
+
+The Posts, Users, and Comments API provides 10 RESTful endpoints for managing the main resources of the application.
+
+It demonstrates the fundamental REST API operations using Express.js, including creating, retrieving, updating, and deleting resources.
+
+The API uses JSON for data exchange and standard HTTP status codes to communicate request results.
+
+End of Documentation
