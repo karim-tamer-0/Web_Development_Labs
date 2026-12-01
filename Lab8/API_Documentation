@@ -24,17 +24,18 @@ All request bodies must use:
 Content-Type: application/json
 
 1.3 API Endpoints Summary
-No.	HTTP Method	Endpoint	Description
-1	POST	/posts	Create a new post
-2	GET	/posts	Get all posts
-3	GET	/posts/:id	Get a single post
-4	PUT	/posts/:id	Update a post
-5	DELETE	/posts/:id	Delete a post
-6	POST	/users	Create a new user
-7	GET	/users	Get all users
-8	GET	/users/:id	Get a single user
-9	POST	/posts/:id/comments	Create a comment
-10	GET	/posts/:id/comments	Get all comments for a post
+No.: | HTTP Method:   |	Endpoint:             | Description:
+1	   | POST	          |  /posts               |  Create a new post
+2	   | GET	          |  /posts	              |  Get all posts
+3	   | GET	          |  /posts/:id           |	 Get a single post
+4	   | PUT	          |  /posts/:id	          |  Update a post
+5	   | DELETE         |	 /posts/:id           |	 Delete a post
+6	   | POST	          |  /users	              |  Create a new user
+7	   | GET	          |  /users	              |  Get all users
+8	   | GET	          |  /users/:id           |	 Get a single user
+9	   | POST	          |  /posts/:id/comments	|  Create a comment
+10   | GET	          |  /posts/:id/comments  |  Get all comments for a post
+
 2. POSTS API
 2.1 Create a New Post
 
@@ -380,11 +381,12 @@ json
 
 The API uses the following HTTP status codes to indicate the result of each request.
 
-Status Code	Name	Description
-200	OK	Request completed successfully.
-201	Created	Resource created successfully.
-400	Bad Request	Required information is missing or invalid.
-404	Not Found	The requested resource does not exist.
+Status Code:   | Name:	      | Description:
+ 200	         |  OK	        |  Request completed successfully.
+ 201	         |  Created	    |  Resource created successfully.
+ 400	         |  Bad Request |	 Required information is missing or invalid.
+ 404	         |  Not Found   |	 The requested resource does not exist.
+
 6. API TESTING
 
 The API can be tested using Postman or any other REST API testing tool.
